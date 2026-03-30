@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ restaurante['nome'] }}</h2>
+<ul>
+    {% for p in produtos %}
+        <li>{{ p['nome'] }} - R$ {{ p['preco'] }}
+            <a class="btn" href="{{ url_for('add_carrinho', produto_id=p['id']) }}">Adicionar ao Carrinho</a>
+        </li>
+    {% endfor %}
+</ul>
+
+{% if 'usuario_tipo' in session and session['usuario_tipo'] == 'restaurante' %}
+    <a class="btn" href="{{ url_for('add_produto', restaurante_id=restaurante['id']) }}">Cadastrar Produto</a>
+{% endif %}
+{% endblock %}

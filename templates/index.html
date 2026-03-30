@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Restaurantes</h2>
+<ul>
+    {% for r in restaurantes %}
+        <li><a href="{{ url_for('restaurante', id=r['id']) }}">{{ r['nome'] }}</a></li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h2>Acesso Rápido</h2>
+<div class="acesso">
+    <a class="btn" href="{{ url_for('login') }}">Login</a>
+    <a class="btn" href="{{ url_for('register') }}">Cadastro</a>
+</div>
+{% endblock %}

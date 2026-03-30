@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Perfil de {{ usuario['nome'] }}</h2>
+<p>Email: {{ usuario['email'] }}</p>
+<p>Tipo: {{ usuario['tipo'] }}</p>
+
+{% if usuario['tipo'] == 'cliente' %}
+    <h3>Meus Pedidos</h3>
+    <ul>
+        {% for p in pedidos %}
+            <li>Pedido #{{ p['id'] }} - Status: {{ p['status'] }}</li>
+        {% endfor %}
+    </ul>
+{% elif usuario['tipo'] == 'restaurante' %}
+    <h3>Meus Produtos</h3>
+    <ul>
+        {% for prod in produtos %}
+            <li>{{ prod['nome'] }} - R$ {{ prod['preco'] }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Meus Pedidos</h2>
+<ul>
+    {% for p in pedidos %}
+        <li>Pedido #{{ p['id'] }} - Cliente: {{ p['cliente_nome'] }} - Status: {{ p['status'] }}
+            <a class="btn" href="{{ url_for('atualizar_status', pedido_id=p['id'], novo_status='em preparo') }}">Em Preparo</a>
+            <a class="btn" href="{{ url_for('atualizar_status', pedido_id=p['id'], novo_status='entregue') }}">Entregue</a>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Carrinho</h2>
+<ul>
+    {% for item in itens %}
+        <li>{{ item.produto['nome'] }} - {{ item.quantidade }}x - R$ {{ item.produto['preco'] * item.quantidade }}</li>
+    {% endfor %}
+</ul>
+<p>Total: R$ {{ total }}</p>
+<a class="btn" href="{{ url_for('finalizar') }}">Finalizar Pedido</a>
+{% endblock %}
